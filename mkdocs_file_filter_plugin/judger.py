@@ -69,7 +69,7 @@ class Judger:
             if fnmatch.fnmatchcase(file.src_path, glob):
                 return True, str(f"glob: {glob}")
         for regex in self.plugin_config.include_regex:
-            if re.match(regex, file.src_path):
+            if re.search(regex, file.src_path):
                 return True, str(f"regex: {regex}")
         if file.is_documentation_page() and self.plugin_config.include_tag != []:
             tags = self.__get_metadata(file)
@@ -83,7 +83,7 @@ class Judger:
             if fnmatch.fnmatchcase(file.src_path, glob):
                 return False, str(f"glob: {glob}")
         for regex in self.plugin_config.exclude_regex:
-            if re.match(regex, file.src_path):
+            if re.search(regex, file.src_path):
                 return False, str(f"regex: {regex}")
         if file.is_documentation_page() and self.plugin_config.exclude_tag != []:
             tags = self.__get_metadata(file)
