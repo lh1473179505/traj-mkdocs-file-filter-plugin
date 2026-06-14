@@ -93,7 +93,7 @@ class Judger:
                         False,
                         str(f"{self.plugin_config.metadata_property}: {tag}"),
                     )
-        if self.plugin_config.mkdocsignore is True and self.mkdocsignore_parser.match(
+        if self.plugin_config.mkdocsignore and self.mkdocsignore_parser.match(
             pathlib.Path(file.abs_src_path or ""),
         ):
             return False, "mkdocsignore"
