@@ -1,0 +1,2 @@
+---
+enabled: !ENV [CI, true]
