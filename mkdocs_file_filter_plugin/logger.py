@@ -27,6 +27,15 @@ def info(*args: object) -> None:
     log.info(msg)
 
 
+def warning(*args: object) -> None:
+    """General purpose print function, as warning, for the mkdocs-macros framework.
+
+    It will always appear.
+    """
+    msg = _format_trace(*args)
+    log.warning(msg)
+
+
 def debug(*args: object) -> None:
     """General purpose print function, as debug, for the mkdocs-macros framework.
 
