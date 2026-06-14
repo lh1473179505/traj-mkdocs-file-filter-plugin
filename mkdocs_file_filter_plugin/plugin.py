@@ -76,7 +76,7 @@ class FileFilter(MkDocsPlugin[PluginConfig]):
             log.debug("plugin disabled on serve")
             return None
 
-        if self.config.mkdocsignore is True:
+        if self.config.mkdocsignore:
             if pathlib.Path(self.config.mkdocsignore_file).is_file() is False:
                 raise MkDocsPluginError(str(f"The path '{self.config.mkdocsignore_file}' isn't an existing file."))
             config.watch.append(str(pathlib.Path(self.config.mkdocsignore_file)))
