@@ -1,0 +1,1 @@
+enabled: !ENV [FILE_FILTER_ENABLED, true]

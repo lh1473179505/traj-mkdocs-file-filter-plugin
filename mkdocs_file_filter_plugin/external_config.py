@@ -36,9 +36,14 @@ class ExternalConfig:  # pylint: disable=too-few-public-methods
     def load(self, config_path: pathlib.Path) -> dict:
         """TODO."""
         log.debug(f"Loading config file: {config_path.name!s}")
-        yaml.SafeLoader.add_constructor("!ENV", construct_env_tag)
+
+        class EnvSafeLoader(yaml.SafeLoader):
+            """Local SafeLoader subclass that supports !ENV without polluting the global loader."""
+
+        EnvSafeLoader.add_constructor("!ENV", construct_env_tag)
+
         with pathlib.Path.open(config_path, encoding="utf-8") as config_file:
-            config = yaml.safe_load(config_file) or {}
+            config = yaml.load(config_file, Loader=EnvSafeLoader) or {}  # noqa: S506
         config_file.close()
         self.__validate_schema(config)
         return config
