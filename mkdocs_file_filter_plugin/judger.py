@@ -63,13 +63,13 @@ class Judger:
         if self.plugin_config.only_doc_pages and not file.is_documentation_page():
             return True, "skipped - not doc page"
 
-        file.src_path, file.abs_src_path = self.__path_fix(file.src_path, file.abs_src_path)
+        src_path, abs_src_path = self.__path_fix(file.src_path, file.abs_src_path)
 
         for glob in self.plugin_config.include_glob:
-            if fnmatch.fnmatchcase(file.src_path, glob):
+            if fnmatch.fnmatchcase(src_path, glob):
                 return True, str(f"glob: {glob}")
         for regex in self.plugin_config.include_regex:
-            if re.match(regex, file.src_path):
+            if re.match(regex, src_path):
                 return True, str(f"regex: {regex}")
         if file.is_documentation_page() and self.plugin_config.include_tag != []:
             tags = self.__get_metadata(file)
@@ -80,10 +80,10 @@ class Judger:
                         str(f"{self.plugin_config.metadata_property}: {tag}"),
                     )
         for glob in self.plugin_config.exclude_glob:
-            if fnmatch.fnmatchcase(file.src_path, glob):
+            if fnmatch.fnmatchcase(src_path, glob):
                 return False, str(f"glob: {glob}")
         for regex in self.plugin_config.exclude_regex:
-            if re.match(regex, file.src_path):
+            if re.match(regex, src_path):
                 return False, str(f"regex: {regex}")
         if file.is_documentation_page() and self.plugin_config.exclude_tag != []:
             tags = self.__get_metadata(file)
@@ -94,7 +94,7 @@ class Judger:
                         str(f"{self.plugin_config.metadata_property}: {tag}"),
                     )
         if self.plugin_config.mkdocsignore is True and self.mkdocsignore_parser.match(
-            pathlib.Path(file.abs_src_path or ""),
+            pathlib.Path(abs_src_path or ""),
         ):
             return False, "mkdocsignore"
         return True, "no rule"
