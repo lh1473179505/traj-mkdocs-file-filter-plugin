@@ -18,6 +18,15 @@ def _format_trace(*args: object) -> str:
     return " ".join([text, *rest])
 
 
+def warning(*args: object) -> None:
+    """General purpose print function, as warning, for the mkdocs-macros framework.
+
+    It will always appear unless --quiet option is activated.
+    """
+    msg = _format_trace(*args)
+    log.warning(msg)
+
+
 def info(*args: object) -> None:
     """General purpose print function, as trace, for the mkdocs-macros framework.
 

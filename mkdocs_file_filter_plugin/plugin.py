@@ -38,11 +38,15 @@ class FileFilter(MkDocsPlugin[PluginConfig]):
 
     def on_config(self, config: MkDocsConfig) -> MkDocsConfig | None:  # noqa: C901
         """TODO."""
+        found_file_filter = False
         for name, plugin in config.plugins.items():
             if name == "file-filter":
-                break
+                found_file_filter = True
+                continue
+            if not found_file_filter:
+                continue
             if hasattr(plugin, "on_nav"):
-                log.info(
+                log.warning(
                     str(
                         f'The plugin "{name}" might not work correctly when '
                         "placed after file-filter in the list of plugins. "
@@ -51,7 +55,7 @@ class FileFilter(MkDocsPlugin[PluginConfig]):
                     ),
                 )
             if hasattr(plugin, "on_files"):
-                log.info(
+                log.warning(
                     str(
                         f'The plugin "{name}" might not work correctly when '
                         "placed after file-filter in the list of plugins. "
